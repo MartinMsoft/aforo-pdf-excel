@@ -76,7 +76,7 @@ Reglas estrictas:
         }]
     )
 
-    text = response.content[0].text
+    text = next((b.text for b in response.content if hasattr(b, 'text')), "")
     match = re.search(r'\{[\s\S]*\}', text)
     if match:
         try:
